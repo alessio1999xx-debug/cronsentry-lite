@@ -1,10 +1,12 @@
 # cronsentry-lite: audit crontab silent failures, read-only
 
+[![PyPI](https://img.shields.io/pypi/v/cronsentry-lite)](https://pypi.org/project/cronsentry-lite/)
+
 cronsentry-lite helps with a quick audit of crontab silent failures on one file: it reads one crontab and flags a missing final newline, CRLF line endings, and unescaped `%` signs that make cron skip or truncate jobs without a clear error. It prints a plain-text report, exits `1` when something is flagged (so it fits a CI step or a pre-deploy check), and never edits the file or runs a job. One file, Python 3.9+ standard library only, MIT.
 
 Need to scan `/etc/cron.d`, catch run-parts filename traps, or check that the script behind `sudo`/`timeout`/`nice` is executable and on cron's `PATH`? That is the full [CronSentry Cron Preflight Auditor](https://py-forge.com/products/cronsentry-cron-preflight-auditor?utm_source=github&utm_medium=readme&utm_campaign=cronsentry-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=cronsentry-lite) ($99, one payment).
 
-- Download the one file, or `pip install` it from this repo. No config, no state, no network access.
+- Optional `pip install`, or just download the one file. No config, no state, no network access.
 - Reads one crontab: `--file PATH`, `--file -` for stdin, or (with no `--file`) the output of `crontab -l` for the current user. Nothing is written.
 - Byte-accurate checks: the file is read as raw bytes, so a missing final newline or a stray `\r` is not hidden by text-mode newline handling.
 - Flags: `--file`, `--system` / `--user`, `--demo`, `--version`. After `pip install`, use `cronsentry-lite` in place of `python3 cronsentry_lite.py`.
@@ -15,18 +17,17 @@ Recorded on December 1, 2026 with asciinema + agg; real commands and output agai
 
 ## Install
 
-Download the single file (Python 3.9+, stdlib only, no extra packages):
+```bash
+pip install cronsentry-lite
+# or: pipx install cronsentry-lite
+cronsentry-lite --help
+```
+
+Or download the single file (Python 3.9+, stdlib only, no extra packages):
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/alessio1999xx-debug/cronsentry-lite/main/cronsentry_lite.py
 python3 cronsentry_lite.py --help
-```
-
-Or install the `cronsentry-lite` command from this repo:
-
-```bash
-pip install git+https://github.com/alessio1999xx-debug/cronsentry-lite.git
-cronsentry-lite --help
 ```
 
 ## See the output first (offline demo)
