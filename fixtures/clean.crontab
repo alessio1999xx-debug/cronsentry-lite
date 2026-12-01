@@ -1,0 +1,6 @@
+# clean user crontab
+MAILTO=ops@example.com
+PATH=/usr/local/bin:/usr/bin:/bin
+*/5 * * * * /usr/local/bin/healthcheck.sh
+0 3 * * * tar czf /backup/www-$(date +\%F).tgz /var/www
+@reboot /usr/local/bin/start-worker.sh

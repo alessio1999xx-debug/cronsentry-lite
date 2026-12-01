@@ -1,0 +1,6 @@
+include LICENSE
+include README.md
+include pyproject.toml
+include cronsentry_lite.py
+include test_cronsentry_lite.py
+recursive-include fixtures *
