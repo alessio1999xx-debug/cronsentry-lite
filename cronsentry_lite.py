@@ -19,7 +19,7 @@ Exit codes: 0 = no findings, 1 = at least one finding,
 Full version (directory scans such as /etc/cron.d, run-parts filename traps,
 sudo/timeout/nice unwrapping with executable/shebang/PATH checks, syslog
 failure clustering, JSON report):
-https://py-forge.com/products/cronsentry-cron-preflight-auditor?utm_source=github&utm_medium=readme&utm_campaign=cronsentry-lite
+https://py-forge.com/products/cronsentry-cron-preflight-auditor?utm_source=github&utm_medium=cli&utm_campaign=cronsentry-lite
 """
 
 import argparse
@@ -29,15 +29,15 @@ import subprocess
 import sys
 from typing import List, NamedTuple, Optional, Tuple
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 PRO_URL = (
     "https://py-forge.com/products/cronsentry-cron-preflight-auditor"
-    "?utm_source=github&utm_medium=readme&utm_campaign=cronsentry-lite"
+    "?utm_source=github&utm_medium=cli&utm_campaign=cronsentry-lite"
 )
 PASS_URL = (
     "https://py-forge.com/pass"
-    "?utm_source=github&utm_medium=readme&utm_campaign=cronsentry-lite"
+    "?utm_source=github&utm_medium=cli&utm_campaign=cronsentry-lite"
 )
 
 CODE_NEWLINE = "CRON001_NO_TRAILING_NEWLINE"

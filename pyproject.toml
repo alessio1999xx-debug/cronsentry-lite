@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cronsentry-lite"
-version = "0.1.0"
+version = "0.1.1"
 description = "Audit crontab silent failures: missing final newline, CRLF and unescaped %. Read-only, stdlib only."
 readme = "README.md"
 license = "MIT"
@@ -41,7 +41,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/alessio1999xx-debug/cronsentry-lite"
-"Pro version" = "https://py-forge.com/products/cronsentry-cron-preflight-auditor"
+"Pro version" = "https://py-forge.com/products/cronsentry-cron-preflight-auditor?utm_source=pypi&utm_medium=project_page&utm_campaign=cronsentry-lite"
 
 [project.scripts]
 cronsentry-lite = "cronsentry_lite:main"
